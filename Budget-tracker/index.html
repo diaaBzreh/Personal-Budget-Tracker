@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Budget Tracker System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <h1>Personal Budget Tracker</h1>
+      <p>Track your monthly income, expenses, and remaining balance.</p>
+    </div>
+    <button id="clearDataBtn" class="danger-btn">Clear All Data</button>
+  </header>
+
+  <main class="container">
+    <section class="summary-grid">
+      <div class="summary-card">
+        <span>Total Income</span>
+        <h2 id="totalIncome">$0.00</h2>
+      </div>
+
+      <div class="summary-card">
+        <span>Total Expenses</span>
+        <h2 id="totalExpenses">$0.00</h2>
+      </div>
+
+      <div class="summary-card balance-card">
+        <span>Remaining Balance</span>
+        <h2 id="remainingBalance">$0.00</h2>
+      </div>
+    </section>
+
+    <section class="content-grid">
+      <div class="panel">
+        <h2>Add Income</h2>
+        <form id="incomeForm">
+          <label for="incomeSource">Income Source</label>
+          <input type="text" id="incomeSource" placeholder="Example: Salary" required />
+
+          <label for="incomeAmount">Amount</label>
+          <input type="number" id="incomeAmount" min="1" step="0.01" placeholder="Example: 1500" required />
+
+          <label for="incomeDate">Date</label>
+          <input type="date" id="incomeDate" required />
+
+          <button type="submit">Add Income</button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <h2>Add Expense</h2>
+        <form id="expenseForm">
+          <label for="expenseTitle">Expense Title</label>
+          <input type="text" id="expenseTitle" placeholder="Example: Groceries" required />
+
+          <label for="expenseAmount">Amount</label>
+          <input type="number" id="expenseAmount" min="1" step="0.01" placeholder="Example: 45" required />
+
+          <label for="expenseCategory">Category</label>
+          <select id="expenseCategory" required>
+            <option value="">Choose category</option>
+            <option value="Food">Food</option>
+            <option value="Transport">Transport</option>
+            <option value="Bills">Bills</option>
+            <option value="Shopping">Shopping</option>
+            <option value="Education">Education</option>
+            <option value="Other">Other</option>
+          </select>
+
+          <label for="expenseDate">Date</label>
+          <input type="date" id="expenseDate" required />
+
+          <button type="submit">Add Expense</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="panel history-panel">
+      <div class="section-head">
+        <div>
+          <h2>Expense History</h2>
+          <p>View and filter all saved expenses.</p>
+        </div>
+
+        <select id="categoryFilter">
+          <option value="All">All Categories</option>
+          <option value="Food">Food</option>
+          <option value="Transport">Transport</option>
+          <option value="Bills">Bills</option>
+          <option value="Shopping">Shopping</option>
+          <option value="Education">Education</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Category</th>
+              <th>Date</th>
+              <th>Amount</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="expenseTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel history-panel">
+      <div class="section-head">
+        <div>
+          <h2>Income History</h2>
+          <p>View all income records.</p>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Source</th>
+              <th>Date</th>
+              <th>Amount</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="incomeTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Internet Programming Project - Altınbaş University</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
